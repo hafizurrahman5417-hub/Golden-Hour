@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dispatcher | Golden-Hour Network</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🚑</div>
+      <div><h1>Golden-Hour Network</h1><small>Dispatcher Console</small></div>
+    </div>
+    <div class="spacer"></div>
+    <span class="live">Live</span>
+    <nav class="nav">
+      <a class="active" href="dispatcher.html">Dispatcher</a>
+      <a href="responder.html" target="_blank">Responder</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="map-wrap">
+      <div id="map"></div>
+      <div class="legend">
+        <b>Legend</b>
+        <span>🚑 Ambulance</span>
+        <span>🧑‍⚕️ Verified volunteer</span>
+        <span>🚨 Incident</span>
+        <span><i></i>Ambulance route</span>
+        <span><i class="green"></i>Volunteer route</span>
+        <span><i class="orange"></i>Congestion zone</span>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2><span class="num">1</span> New incident</h2>
+        <p class="hint">Click the map to drop the incident location, choose the emergency type, then dispatch.</p>
+        <div class="field">
+          <label for="type">Emergency type</label>
+          <select id="type">
+            <option value="cardiac_arrest">Cardiac arrest</option>
+            <option value="road_trauma">Road trauma</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="notes">Notes (optional)</label>
+          <input id="notes" placeholder="e.g. Highway km 42, two vehicles" />
+        </div>
+        <label class="check"><input type="checkbox" id="autoAccept" checked /> Demo mode: volunteers auto-accept after 3 s</label>
+        <button id="dispatch" disabled>🚨 Dispatch ambulance + volunteers</button>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> Demo tools</h2>
+        <div class="btn-row">
+          <button id="congestion" class="btn-ghost">🟠 Mark congestion</button>
+          <button id="reset" class="btn-ghost">↺ Reset demo</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Live log</h2>
+        <ul id="log"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dispatcher.js"></script>
+</body>
+</html>
